@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://example.local/minutv" version="0.1.0" viewmodes="maximized">
+  <tizen:application id="MinuTvTiz1.MinuTV" package="MinuTvTiz1" required_version="5.0"/>
+  <name>Minu TV</name>
+  <description>Mitteametlik katseprojekt Samsungi Tizeniga telerile. Ainult testimiseks.</description>
+  <icon src="icon.png"/>
+  <content src="index.html"/>
+  <feature name="http://tizen.org/feature/screen.size.all"/>
+  <tizen:profile name="tv-samsung"/>
+
+  <!-- MSE uses blob URLs; secure Telia push can use WSS. Script/style policy stays strict. -->
+  <tizen:content-security-policy>default-src *; connect-src * wss://*.mw.elion.ee; script-src 'self'; style-src 'self'; img-src 'self' data: https: http:; object-src 'none'; media-src 'self' blob: https:;</tizen:content-security-policy>
+
+  <!-- Network, the remote's extra keys, and the TV's own video player -->
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+  <tizen:privilege name="http://developer.samsung.com/privilege/drmplay"/>
+
+  <!-- Only Telia's own addresses -->
+  <access origin="https://inet-publicapi.mw.elion.ee" subdomains="false"/>
+  <access origin="https://inet-static.mw.elion.ee" subdomains="false"/>
+  <access origin="https://elion.ee" subdomains="true"/>
+  <access origin="wss://mw.elion.ee" subdomains="true"/>
+  <access origin="https://telia.ee" subdomains="true"/>
+  <access origin="https://teliatv.ee" subdomains="true"/>
+  <tizen:allow-navigation>inet-static.mw.elion.ee *.elion.ee *.telia.ee teliatv.ee *.teliatv.ee</tizen:allow-navigation>
+
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
+                 encryption="disable" install-location="auto" hwkey-event="enable"/>
+  <tizen:metadata key="http://samsung.com/tv/metadata/use.preview" value="endpoint_URL="/>
+</widget>
